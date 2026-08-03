@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player</title>
+  <link rel="stylesheet" href="Music Player.css">
+  <script src="https://kit.fontawesome.com/95339b1e12.js" crossorigin="anonymous">
+    window.FontAwesomeConfig = { autoReplaceSvg: 'nest' }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <div class="music-player">
+      <nav>
+        <div class="circle">
+          <i class="fa-solid fa-angle-left"></i>
+        </div>
+        <div class="circle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </nav>
+      <img src="Media/cover.jpg" class="song-img">
+      <h1>The White Lady</h1>
+      <p>Christopher Larkin</p>
+
+      <audio id="song">
+        <source src="/Media/17 - The White Lady.mp3" type="audio/mpeg">
+      </audio>
+      <input type="range" value="0" id="progress">
+
+      <div class="controls">
+        <div>
+          <i class="fa-solid fa-backward"></i>
+        </div>
+        <div onclick="playPause()" id="ctrl-icon">
+          <i class="fa-solid fa-play"></i>
+        </div>
+        <div>
+          <i class="fa-solid fa-forward"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="Music Player.js"></script>
+</body>
+</html>

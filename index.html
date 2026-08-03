@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amirmahdi — Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Portfolio.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav-bar">
+    <span class="nav-logo">AM.</span>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Frontend Developer</p>
+      <h1 class="hero-text">Hi, I'm<br><span class="hero-name">Amirmahdi</span></h1>
+      <p class="hero-sub">I build clean, real-world web experiences — self-taught, driven, and just getting started.</p>
+      <div class="hero-actions">
+        <a href="#works" class="btn btn-primary">See My Work</a>
+        <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-img-container">
+      <img class="hero-img" src="../../Images/5-5.jpg" alt="Amirmahdi">
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Who I am</h2>
+      <p class="about-text">
+        I'm Amirmahdi, a self-taught web developer with a genuine love for building things from scratch.
+        Without a classroom or a teacher, I picked up HTML, CSS, and JavaScript on my own — driven by
+        curiosity and a desire to turn ideas into real, working experiences on the web. For me, coding
+        isn't just a skill, it's a way to solve real problems that people face every day, and there's
+        nothing more satisfying than seeing a project come to life in the browser. I'm currently building
+        my path toward freelancing and professional opportunities, one project at a time — and I'm just
+        getting started.
+      </p>
+      <div class="skills-row">
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">Responsive Design</span>
+      </div>
+      <a class="btn btn-primary" href="Resume/Jobinja-BM-3963114.pdf" target="_blank">View My Resume</a>
+    </div>
+    <div class="about-decoration">
+      <div class="deco-block deco-1"></div>
+      <div class="deco-block deco-2"></div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="works" id="works">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">My Work</h2>
+    <div class="works-grid">
+
+      <a class="work-card" href="Exercise/Text to Speech/Text to Speech.html" target="_blank">
+        <div class="work-card-top" style="background: linear-gradient(135deg, #a400e6, #0d1b2a);">
+          <!-- <span class="work-card-icon">🌐</span> -->
+          <img class="work-card-img" src="../../Images/Text To Speech.jpeg" alt="Text To Speech Image">
+        </div>
+        <div class="work-card-body">
+          <h3>Text to Speech</h3>
+          <p>With this tool, you can easily turn your text and paragraph into a speech in any language you like.</p>
+          <div class="work-tags">
+            <span>HTML</span><span>CSS</span><span>JS</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="work-card" href="Exercise/Music Player/Music Player.html" target="_blank">
+        <div class="work-card-top" style="background: linear-gradient(135deg, #003b7e, #a400e6);">
+          <!-- <span class="work-card-icon">📋</span> -->
+          <img class="work-card-img" src="../../Images/Music Player.jpeg" alt="Music Player Image">
+        </div>
+        <div class="work-card-body">
+          <h3>Music Player</h3>
+          <p>An online music player with progress bar and skip capability.</p>
+          <div class="work-tags">
+            <span>HTML</span><span>CSS</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="work-card" href="Exercise/To-Do List/To-Do List.html" target="_blank">
+        <div class="work-card-top" style="background: linear-gradient(135deg, #0d1b2a, #003b7e);">
+          <!-- <span class="work-card-icon">⚡</span> -->
+          <img class="work-card-img" src="../../Images/To-Do List.jpeg" alt="To-Do List Image">
+        </div>
+        <div class="work-card-body">
+          <h3>To-Do List</h3>
+          <p>A To-Do List will remind you what did you want to do and it's very helpful!</p>
+          <div class="work-tags">
+            <span>JavaScript</span><span>CSS</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's Work Together</h2>
+      <p class="contact-sub">Have a project in mind or just want to say hi? My inbox is always open.</p>
+      <div class="contact-form">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" class="form-input">
+          <input type="email" placeholder="Your Email" class="form-input">
+        </div>
+        <textarea class="form-input form-textarea" placeholder="Your Message"></textarea>
+        <button class="btn btn-primary" onclick="handleContact()">Send Message</button>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:amirm2005khademi@gmail.com" class="contact-link">✉ amirm2005khademi@gmail.com</a>
+        <a href="https://github.com/Amirack2005" target="_blank" class="contact-link">⌥ GitHub</a>
+        <a href="https://www.linkedin.com/in/amirmahdi-khademi-a8698b324/" target="_blank" class="contact-link">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 Amirmahdi. Built with HTML, CSS & JS.</p>
+  </footer>
+
+  <script src="portfolio.js"></script>
+</body>
+</html>
