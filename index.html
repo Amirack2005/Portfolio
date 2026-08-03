@@ -1,30 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amirmahdi — Web Developer</title>
+  <meta name="description" content="Amirmahdi - Frontend Developer Portfolio. Building clean, real-world web experiences with HTML, CSS, and JavaScript.">
+  <meta name="theme-color" content="#070f18">
+  <meta property="og:title" content="Amirmahdi — Frontend Developer">
+  <meta property="og:description" content="Self-taught frontend developer building clean, real-world web experiences.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="Images/5-5.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Amirmahdi — Frontend Developer">
+  <meta name="twitter:description" content="Self-taught frontend developer building clean, real-world web experiences.">
+  <title>Amirmahdi — Frontend Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="Portfolio.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  
+  <!-- JSON-LD Structured Data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Amirmahdi Khademi",
+    "url": "https://amirack2005.github.io/Portfolio/",
+    "image": "https://amirack2005.github.io/Portfolio/Images/5-5.jpg",
+    "sameAs": [
+      "https://github.com/Amirack2005",
+      "https://www.linkedin.com/in/amirmahdi-khademi-a8698b324/"
+    ],
+    "jobTitle": "Frontend Developer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Freelance"
+    },
+    "knowsAbout": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Responsive Design",
+      "Git",
+      "GitHub",
+      "VS Code"
+    ],
+    "description": "Self-taught frontend developer building clean, real-world web experiences with HTML, CSS, and JavaScript."
+  }
+  </script>
 </head>
 <body>
 
+  <!-- Background Effects -->
+  <div class="bg-effects" aria-hidden="true">
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-particles" id="bg-particles"></div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loading-screen" aria-hidden="true">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">Loading...</p>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- NAV -->
-  <nav class="nav-bar">
-    <span class="nav-logo">AM.</span>
-    <ul class="nav-links">
+  <nav class="nav-bar" role="navigation" aria-label="Main navigation">
+    <a href="#home" class="nav-logo" aria-label="Go to homepage">AM.</a>
+    <ul class="nav-links" id="nav-links">
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#works">Works</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" aria-pressed="false">
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+    </div>
   </nav>
 
   <!-- HERO -->
-  <section class="hero" id="home">
+  <section class="hero fade-in" id="home">
     <div class="hero-content">
       <p class="hero-eyebrow">Frontend Developer</p>
       <h1 class="hero-text">Hi, I'm<br><span class="hero-name">Amirmahdi</span></h1>
@@ -35,12 +109,34 @@
       </div>
     </div>
     <div class="hero-img-container">
-      <img class="hero-img" src="../../Images/5-5.jpg" alt="Amirmahdi">
+      <img class="hero-img" src="Images/5-5.jpg" alt="Amirmahdi">
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="Statistics">
+    <div class="stats-grid">
+      <div class="stat-item fade-in">
+        <div class="stat-number" data-count="3">0</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-number" data-count="4">0</div>
+        <div class="stat-label">Technologies</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-number" data-count="100">0</div>
+        <div class="stat-label">% Self-Taught</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-number" data-count="2024">0</div>
+        <div class="stat-label">Started Coding</div>
+      </div>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section class="about" id="about">
+  <section class="about fade-in" id="about">
     <div class="about-inner">
       <div class="section-label">About Me</div>
       <h2 class="section-title">Who I am</h2>
@@ -54,10 +150,12 @@
         getting started.
       </p>
       <div class="skills-row">
-        <span class="skill-tag">HTML</span>
-        <span class="skill-tag">CSS</span>
-        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">JavaScript (ES6+)</span>
         <span class="skill-tag">Responsive Design</span>
+        <span class="skill-tag">Git & GitHub</span>
+        <span class="skill-tag">VS Code</span>
       </div>
       <a class="btn btn-primary" href="Resume/Jobinja-BM-3963114.pdf" target="_blank">View My Resume</a>
     </div>
@@ -68,15 +166,32 @@
   </section>
 
   <!-- WORKS -->
-  <section class="works" id="works">
+  <section class="works fade-in" id="works">
     <div class="section-label">Portfolio</div>
     <h2 class="section-title">My Work</h2>
+    <div class="works-header">
+      <div class="work-filters" role="group" aria-label="Filter projects by technology">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-filter="html" aria-pressed="false">HTML</button>
+        <button class="filter-btn" data-filter="css" aria-pressed="false">CSS</button>
+        <button class="filter-btn" data-filter="js" aria-pressed="false">JavaScript</button>
+      </div>
+    </div>
     <div class="works-grid">
 
-      <a class="work-card" href="Exercise/Text to Speech/Text to Speech.html" target="_blank">
+      <a class="work-card fade-in" href="Exercise/Text to Speech/Text to Speech.html" target="_blank" data-tags="html,css,js">
         <div class="work-card-top" style="background: linear-gradient(135deg, #a400e6, #0d1b2a);">
-          <!-- <span class="work-card-icon">🌐</span> -->
-          <img class="work-card-img" src="../../Images/Text To Speech.jpeg" alt="Text To Speech Image">
+          <img class="work-card-img" src="Images/Text To Speech.jpeg" alt="Text To Speech Project Preview">
+        </div>
+        <div class="work-card-overlay">
+          <a href="Exercise/Text to Speech/Text to Speech.html" target="_blank" class="work-card-link" aria-label="View Text to Speech live demo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            Live Demo
+          </a>
+          <a href="https://github.com/Amirack2005" target="_blank" class="work-card-link secondary" aria-label="View Text to Speech source code">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            Source
+          </a>
         </div>
         <div class="work-card-body">
           <h3>Text to Speech</h3>
@@ -87,10 +202,19 @@
         </div>
       </a>
 
-      <a class="work-card" href="Exercise/Music Player/Music Player.html" target="_blank">
+      <a class="work-card fade-in" href="Exercise/Music Player/Music Player.html" target="_blank" data-tags="html,css">
         <div class="work-card-top" style="background: linear-gradient(135deg, #003b7e, #a400e6);">
-          <!-- <span class="work-card-icon">📋</span> -->
-          <img class="work-card-img" src="../../Images/Music Player.jpeg" alt="Music Player Image">
+          <img class="work-card-img" src="Images/Music Player.jpeg" alt="Music Player Project Preview">
+        </div>
+        <div class="work-card-overlay">
+          <a href="Exercise/Music Player/Music Player.html" target="_blank" class="work-card-link" aria-label="View Music Player live demo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            Live Demo
+          </a>
+          <a href="https://github.com/Amirack2005" target="_blank" class="work-card-link secondary" aria-label="View Music Player source code">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            Source
+          </a>
         </div>
         <div class="work-card-body">
           <h3>Music Player</h3>
@@ -101,10 +225,19 @@
         </div>
       </a>
 
-      <a class="work-card" href="Exercise/To-Do List/To-Do List.html" target="_blank">
+      <a class="work-card fade-in" href="Exercise/To-Do List/To-Do List.html" target="_blank" data-tags="js,css">
         <div class="work-card-top" style="background: linear-gradient(135deg, #0d1b2a, #003b7e);">
-          <!-- <span class="work-card-icon">⚡</span> -->
-          <img class="work-card-img" src="../../Images/To-Do List.jpeg" alt="To-Do List Image">
+          <img class="work-card-img" src="Images/To-Do List.jpeg" alt="To-Do List Project Preview">
+        </div>
+        <div class="work-card-overlay">
+          <a href="Exercise/To-Do List/To-Do List.html" target="_blank" class="work-card-link" aria-label="View To-Do List live demo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            Live Demo
+          </a>
+          <a href="https://github.com/Amirack2005" target="_blank" class="work-card-link secondary" aria-label="View To-Do List source code">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            Source
+          </a>
         </div>
         <div class="work-card-body">
           <h3>To-Do List</h3>
@@ -119,23 +252,44 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="contact" id="contact">
+  <section class="contact fade-in" id="contact">
     <div class="contact-inner">
       <div class="section-label">Contact</div>
       <h2 class="section-title">Let's Work Together</h2>
       <p class="contact-sub">Have a project in mind or just want to say hi? My inbox is always open.</p>
-      <div class="contact-form">
+      <form class="contact-form" id="contact-form" novalidate>
         <div class="form-row">
-          <input type="text" placeholder="Your Name" class="form-input">
-          <input type="email" placeholder="Your Email" class="form-input">
+          <div class="form-group">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your Name" class="form-input" required aria-required="true">
+            <span class="form-error" id="name-error">Please enter your name</span>
+          </div>
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" name="email" placeholder="Your Email" class="form-input" required aria-required="true">
+            <span class="form-error" id="email-error">Please enter a valid email</span>
+          </div>
         </div>
-        <textarea class="form-input form-textarea" placeholder="Your Message"></textarea>
-        <button class="btn btn-primary" onclick="handleContact()">Send Message</button>
-      </div>
+        <div class="form-group">
+          <label for="message" class="form-label">Message</label>
+          <textarea id="message" name="message" placeholder="Your Message" class="form-input form-textarea" required aria-required="true"></textarea>
+          <span class="form-error" id="message-error">Please enter your message</span>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
       <div class="contact-links">
-        <a href="mailto:amirm2005khademi@gmail.com" class="contact-link">✉ amirm2005khademi@gmail.com</a>
-        <a href="https://github.com/Amirack2005" target="_blank" class="contact-link">⌥ GitHub</a>
-        <a href="https://www.linkedin.com/in/amirmahdi-khademi-a8698b324/" target="_blank" class="contact-link">LinkedIn</a>
+        <a href="mailto:amirm2005khademi@gmail.com" class="contact-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          amirm2005khademi@gmail.com
+        </a>
+        <a href="https://github.com/Amirack2005" target="_blank" class="contact-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/amirmahdi-khademi-a8698b324/" target="_blank" class="contact-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          LinkedIn
+        </a>
       </div>
     </div>
   </section>
@@ -144,6 +298,9 @@
   <footer class="footer">
     <p>© 2026 Amirmahdi. Built with HTML, CSS & JS.</p>
   </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script src="portfolio.js"></script>
 </body>
