@@ -4,16 +4,198 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Text To Speech Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="Text to Speech.css">
 </head>
 <body>
-  <div class="hero">
-    <h1>Text To Speech <span>Converter</span></h1>
-    <textarea placeholder="Write anythin here"></textarea>
-    <div class="row">
-      <select></select>
-      <button><img src="Icons/play.png">Listen</button>
-    </div>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+            <line x1="8" y1="22" x2="16" y2="22"/>
+          </svg>
+          <span class="logo-text">VoiceFlow</span>
+        </div>
+        <div class="header-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="card">
+        <div class="card-header">
+          <h1 class="card-title">Text to Speech</h1>
+          <p class="card-subtitle">Convert your text into natural-sounding speech</p>
+        </div>
+
+        <div class="card-body">
+          <div class="input-section">
+            <label for="textInput" class="visually-hidden">Enter text to convert</label>
+            <textarea 
+              id="textInput" 
+              class="text-input" 
+              placeholder="Type or paste your text here..."
+              spellcheck="true"
+            ></textarea>
+            <div class="input-footer">
+              <span class="char-count" id="charCount">0 / 5000 characters</span>
+              <button class="clear-btn" id="clearBtn" aria-label="Clear text">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"/>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                </svg>
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div class="controls-section">
+            <div class="control-group">
+              <label for="voiceSelect" class="control-label">Voice</label>
+              <div class="select-wrapper">
+                <select id="voiceSelect" class="voice-select" aria-label="Select voice">
+                  <option value="">Loading voices...</option>
+                </select>
+                <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-group">
+                <label for="rateInput" class="control-label">Speed <span class="value-display" id="rateValue">1.0</span></label>
+                <input type="range" id="rateInput" class="range-input" min="0.5" max="2" step="0.1" value="1" aria-label="Speech rate">
+              </div>
+              <div class="control-group">
+                <label for="pitchInput" class="control-label">Pitch <span class="value-display" id="pitchValue">1.0</span></label>
+                <input type="range" id="pitchInput" class="range-input" min="0.5" max="2" step="0.1" value="1" aria-label="Speech pitch">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="volumeInput" class="control-label">Volume <span class="value-display" id="volumeValue">1.0</span></label>
+              <input type="range" id="volumeInput" class="range-input" min="0" max="1" step="0.1" value="1" aria-label="Speech volume">
+            </div>
+          </div>
+
+          <div class="action-section">
+            <button class="btn btn-primary" id="speakBtn" aria-label="Convert text to speech">
+              <svg class="btn-icon play-icon" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <svg class="btn-icon pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                <rect x="6" y="4" width="4" height="16"/>
+                <rect x="14" y="4" width="4" height="16"/>
+              </svg>
+              <svg class="btn-icon stop-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                <rect x="6" y="4" width="12" height="16" rx="2"/>
+              </svg>
+              <span class="btn-text">Listen</span>
+              <span class="btn-loader" style="display: none;">
+                <svg class="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
+                  <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </button>
+            <button class="btn btn-secondary" id="pauseBtn" aria-label="Pause speech" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="4" width="4" height="16"/>
+                <rect x="14" y="4" width="4" height="16"/>
+              </svg>
+              <span>Pause</span>
+            </button>
+            <button class="btn btn-secondary" id="stopBtn" aria-label="Stop speech" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="4" width="12" height="16" rx="2"/>
+              </svg>
+              <span>Stop</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div class="status-indicator" id="statusIndicator">
+            <span class="status-dot"></span>
+            <span class="status-text">Ready</span>
+          </div>
+          <div class="keyboard-hint">
+            <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to speak
+          </div>
+        </div>
+      </div>
+
+      <div class="features-section">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 19 2 12 11 5 11 19"/>
+              <path d="M21 12H5"/>
+            </svg>
+          </div>
+          <h3>Multiple Voices</h3>
+          <p>Choose from various system voices in different languages</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3>Speed Control</h3>
+          <p>Adjust speech rate from 0.5x to 2x speed</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            </svg>
+          </div>
+          <h3>Pitch & Volume</h3>
+          <p>Fine-tune pitch and volume for perfect output</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8"/>
+              <path d="M12 17v4"/>
+            </svg>
+          </div>
+          <h3>No Installation</h3>
+          <p>Works directly in your browser using Web Speech API</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>Built with Web Speech API • <span id="currentYear"></span> VoiceFlow</p>
+    </footer>
   </div>
 
   <script src="Text to Speech.js"></script>
